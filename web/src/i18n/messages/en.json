@@ -9106,8 +9106,7 @@
         "toasts": {
           "inviteFailed": "Failed to invite users",
           "invited": "{count, plural, one {Invited # user} other {Invited # users}}",
-          "noValidEmails": "Please add at least one valid email address",
-          "talkToSales": "Talk to sales"
+          "noValidEmails": "Please add at least one valid email address"
         }
       },
       "modals": {
@@ -11877,7 +11876,8 @@
           "placeholder": "How can I help you today?",
           "queuedPlaceholder": "Press up to edit queued messages",
           "searchPlaceholder": "Search connected sources",
-          "speakingPlaceholder": "{appName} is speaking..."
+          "speakingPlaceholder": "{appName} is speaking...",
+          "readOnlyPlaceholder": "Read-only"
         },
         "sendButton": {
           "processingFilesTooltip": "Waiting for attached file(s) to finish processing",
@@ -11910,6 +11910,9 @@
         "questionAttachmentsHint": "Answers to the agent's questions can't include files. Remove the files to answer.",
         "noModels": {
           "askAdminTooltip": "Chat isn't ready yet. Ask your admin to connect an AI model, and you're good to go."
+        },
+        "readOnly": {
+          "tooltip": "The playground is read-only: its trial has ended."
         }
       },
       "baseInputBar": {
@@ -12320,7 +12323,7 @@
       },
       "rateLimitBanner": {
         "playground": {
-          "text": "This is a playground limit. Your own Onyx has none. <link>Talk to sales</link>."
+          "text": "This is a playground limit. Your own Onyx has none."
         },
         "defaultError": {
           "text": "You've reached your usage limit."
@@ -14505,33 +14508,119 @@
     },
     "playground": {
       "caps": {
-        "connectorsTooltip": "The playground's connector limit is reached. Remove one, or talk to sales.",
+        "connectorsTooltip": "The playground's connector limit is reached. Remove one to add another.",
         "title": "Playground Limits",
-        "connectors": "Connectors: {used} of {limit} connectors set up. Your own Onyx has no such limit. [Talk to sales]({salesUrl})",
-        "connectorsReached": "Your team has reached the playground's limit of {limit} connectors. Remove one, or [talk to sales]({salesUrl}) to raise it.",
+        "connectors": "Connectors: {used} of {limit} connectors set up. Your own Onyx has no such limit.",
+        "connectorsReached": "Your team has reached the playground's limit of {limit} connectors. Remove one to add another.",
         "sitemapPages": "On the playground, a web connector's sitemap may list up to {limit} pages. Your own Onyx has no such limit.",
         "connectorFileSize": "On the playground, each uploaded file may be up to {limit} MB, and each file in a zip counts on its own. Your own Onyx has no such limit.",
         "mcpServers": "MCP servers: {used} of {limit} added.",
         "customApis": "Custom APIs (OpenAPI or GraphQL): {used} of {limit} added.",
-        "integrationsFooter": "When you reach a limit, remove one to add another. Your own Onyx has no such limits. [Talk to sales]({salesUrl})",
-        "mcpServersTooltip": "The playground's limit of MCP servers is reached. Remove one, or talk to sales.",
-        "customApisTooltip": "The playground's limit of custom APIs is reached. Remove one, or talk to sales."
+        "integrationsFooter": "When you reach a limit, remove one to add another. Your own Onyx has no such limits.",
+        "mcpServersTooltip": "The playground's limit of MCP servers is reached. Remove one to add another.",
+        "customApisTooltip": "The playground's limit of custom APIs is reached. Remove one to add another."
       },
       "restricted": {
         "enterprise": {
-          "description": "This is an Enterprise feature. It is not available on the playground. Your own Onyx has it. [Talk to sales]({salesUrl})"
+          "description": "This is an Enterprise feature. It is not available on the playground. Your own Onyx has it."
         },
         "ownBudgets": {
-          "description": "Onyx sets the playground's limits. On your own Onyx you set budgets for the workspace, groups and people here. [Talk to sales]({salesUrl})"
+          "description": "Onyx sets the playground's limits. On your own Onyx you set budgets for the workspace, groups and people here."
         },
         "ownKeys": {
-          "description": "We set up our own model keys so you can try the features. Your own Onyx runs on your keys. [Talk to sales]({salesUrl})"
+          "description": "We set up our own model keys so you can try the features. Your own Onyx runs on your keys."
         },
         "switchedOff": {
-          "description": "This feature is switched off on the playground. Your own Onyx has it. [Talk to sales]({salesUrl})"
+          "description": "This feature is switched off on the playground. Your own Onyx has it."
         },
         "title": "Playground Limit",
         "tooltip": "Not available on the playground. Your own Onyx has it."
+      },
+      "trial": {
+        "daysLeft": {
+          "title": "{count, plural, one {# day left} other {# days left}}",
+          "tooltip": "Trial ends {date}"
+        },
+        "lastDay": {
+          "title": "Last day",
+          "tooltip": "Trial ends today"
+        },
+        "ended": {
+          "title": "Trial ended",
+          "tooltip": "Trial ended {date}"
+        }
+      },
+      "sales": {
+        "button": {
+          "label": "Talk to sales"
+        },
+        "panel": {
+          "title": "Talk to sales",
+          "description": "See how Onyx would work for your whole company: your sources, your models, no limits."
+        },
+        "choose": {
+          "call": {
+            "title": "Book a 30-minute call",
+            "description": "Pick a time that suits you."
+          },
+          "email": {
+            "title": "Ask by email",
+            "description": "We reply within one working day."
+          }
+        },
+        "email": {
+          "emailLabel": "Your Email",
+          "messageLabel": "What Would You Like to Know?",
+          "messagePlaceholder": "For example: how Onyx would connect to our SharePoint and Slack",
+          "send": "Send",
+          "sending": "Sending…",
+          "sendFailed": "Your message could not be sent. Try again."
+        },
+        "sent": {
+          "title": "Thanks. We will reply by email.",
+          "description": "Expect an answer at {email} within one working day. You can keep using the playground in the meantime."
+        },
+        "back": "Back",
+        "call": {
+          "loadFailed": "The booking page did not load.",
+          "openPage": "Open the booking page"
+        },
+        "handoff": {
+          "talkToSales": "Talk to sales.",
+          "askAdmin": "Contact your admin.",
+          "withTail": "{sentence} {tail}"
+        },
+        "booked": {
+          "title": "Your call is booked",
+          "description": "A calendar invite is on its way to {email}."
+        },
+        "done": "Back to Onyx"
+      },
+      "readOnly": {
+        "card": {
+          "title": "Read-only",
+          "tomorrow": "Deleted tomorrow",
+          "today": "Deleted today",
+          "daysLeft": "{count, plural, one {# day} other {# days}} until your workspace is deleted",
+          "deletedOn": "Your workspace is deleted on {date}"
+        },
+        "explainer": {
+          "title": "Read-only",
+          "description": "The trial has ended. It can still be extended.",
+          "stillWorks": {
+            "title": "Still works",
+            "chats": "Open your chats",
+            "agents": "See your agents and settings",
+            "copy": "Copy what you need"
+          },
+          "paused": {
+            "title": "Paused",
+            "messages": "New messages and search",
+            "uploads": "Uploads and new sources",
+            "changes": "Invites and changes"
+          },
+          "continue": "Continue read-only"
+        }
       }
     },
     "placeholders": {
