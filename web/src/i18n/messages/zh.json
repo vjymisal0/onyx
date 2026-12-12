@@ -9106,8 +9106,7 @@
         "toasts": {
           "inviteFailed": "邀请用户失败",
           "invited": "{count, plural, one {已邀请 # 位用户} other {已邀请 # 位用户}}",
-          "noValidEmails": "请至少添加一个有效的邮箱地址",
-          "talkToSales": "联系销售"
+          "noValidEmails": "请至少添加一个有效的邮箱地址"
         }
       },
       "modals": {
@@ -11877,7 +11876,8 @@
           "placeholder": "今天我能帮您做些什么？",
           "queuedPlaceholder": "按上箭头键编辑排队的消息",
           "searchPlaceholder": "搜索已连接的来源",
-          "speakingPlaceholder": "{appName} 正在朗读..."
+          "speakingPlaceholder": "{appName} 正在朗读...",
+          "readOnlyPlaceholder": "只读"
         },
         "sendButton": {
           "processingFilesTooltip": "正在等待附件处理完成",
@@ -11910,6 +11910,9 @@
         "questionAttachmentsHint": "回答智能体的问题时不能包含文件。请移除文件后再回答。",
         "noModels": {
           "askAdminTooltip": "聊天尚未就绪。请让管理员连接一个 AI 模型，然后即可开始使用。"
+        },
+        "readOnly": {
+          "tooltip": "playground 现为只读：试用已结束。"
         }
       },
       "baseInputBar": {
@@ -12320,7 +12323,7 @@
       },
       "rateLimitBanner": {
         "playground": {
-          "text": "这是 playground 的限制，您自己的 Onyx 没有此限制。<link>联系销售</link>"
+          "text": "这是 playground 的限制，您自己的 Onyx 没有此限制。"
         },
         "defaultError": {
           "text": "您已达到用量上限。"
@@ -14505,33 +14508,119 @@
     },
     "playground": {
       "caps": {
-        "connectorsTooltip": "已达到 playground 的连接器上限。请删除一个，或联系销售。",
+        "connectorsTooltip": "已达到 playground 的连接器上限。请删除一个后再添加。",
         "title": "Playground 限制",
-        "connectors": "连接器：已设置 {used} 个，上限 {limit} 个。您自己的 Onyx 没有此限制。[联系销售]({salesUrl})",
-        "connectorsReached": "您的团队已达到 playground 的连接器上限（{limit} 个）。请删除一个，或[联系销售]({salesUrl})提高上限。",
+        "connectors": "连接器：已设置 {used} 个，上限 {limit} 个。您自己的 Onyx 没有此限制。",
+        "connectorsReached": "您的团队已达到 playground 的连接器上限（{limit} 个）。请删除一个后再添加。",
         "sitemapPages": "在 playground 中，网页连接器的站点地图最多可列出 {limit} 个页面。您自己的 Onyx 没有此限制。",
         "connectorFileSize": "在 playground 中，每个上传的文件最大为 {limit} MB，zip 中的每个文件单独计算。您自己的 Onyx 没有此限制。",
         "mcpServers": "MCP 服务器：已添加 {used} 个，上限 {limit} 个。",
         "customApis": "自定义 API（OpenAPI 或 GraphQL）：已添加 {used} 个，上限 {limit} 个。",
-        "integrationsFooter": "达到上限时，删除一个才能添加另一个。您自己的 Onyx 没有这些限制。[联系销售]({salesUrl})",
-        "mcpServersTooltip": "已达到 playground 的 MCP 服务器上限。请删除一个，或联系销售。",
-        "customApisTooltip": "已达到 playground 的自定义 API 上限。请删除一个，或联系销售。"
+        "integrationsFooter": "达到上限时，删除一个才能添加另一个。您自己的 Onyx 没有这些限制。",
+        "mcpServersTooltip": "已达到 playground 的 MCP 服务器上限。请删除一个后再添加。",
+        "customApisTooltip": "已达到 playground 的自定义 API 上限。请删除一个后再添加。"
       },
       "restricted": {
         "enterprise": {
-          "description": "这是企业版功能，在 Playground 中不可用。您自己的 Onyx 包含此功能。[联系销售]({salesUrl})"
+          "description": "这是企业版功能，在 Playground 中不可用。您自己的 Onyx 包含此功能。"
         },
         "ownBudgets": {
-          "description": "playground 的上限由 Onyx 设定。在你自己的 Onyx 中，你可以在这里为工作区、组和成员设定预算。[联系销售]({salesUrl})"
+          "description": "playground 的上限由 Onyx 设定。在你自己的 Onyx 中，你可以在这里为工作区、组和成员设定预算。"
         },
         "ownKeys": {
-          "description": "我们已配置自己的模型密钥，方便您试用这些功能。您自己的 Onyx 使用您的密钥运行。[联系销售]({salesUrl})"
+          "description": "我们已配置自己的模型密钥，方便您试用这些功能。您自己的 Onyx 使用您的密钥运行。"
         },
         "switchedOff": {
-          "description": "此功能在 Playground 中已关闭。您自己的 Onyx 包含此功能。[联系销售]({salesUrl})"
+          "description": "此功能在 Playground 中已关闭。您自己的 Onyx 包含此功能。"
         },
         "title": "Playground 限制",
         "tooltip": "在 Playground 中不可用。您自己的 Onyx 包含此功能。"
+      },
+      "trial": {
+        "daysLeft": {
+          "title": "{count, plural, one {剩余 # 天} other {剩余 # 天}}",
+          "tooltip": "试用期于 {date} 结束"
+        },
+        "lastDay": {
+          "title": "最后一天",
+          "tooltip": "试用期今天结束"
+        },
+        "ended": {
+          "title": "试用已结束",
+          "tooltip": "试用期已于 {date} 结束"
+        }
+      },
+      "sales": {
+        "button": {
+          "label": "联系销售"
+        },
+        "panel": {
+          "title": "联系销售",
+          "description": "了解 Onyx 如何服务您的整个公司：您的数据源、您的模型，没有限制。"
+        },
+        "choose": {
+          "call": {
+            "title": "预约 30 分钟通话",
+            "description": "选择适合您的时间。"
+          },
+          "email": {
+            "title": "通过邮件咨询",
+            "description": "我们会在一个工作日内回复。"
+          }
+        },
+        "email": {
+          "emailLabel": "您的邮箱",
+          "messageLabel": "您想了解什么？",
+          "messagePlaceholder": "例如：Onyx 如何连接我们的 SharePoint 和 Slack",
+          "send": "发送",
+          "sending": "正在发送…",
+          "sendFailed": "无法发送您的消息。请重试。"
+        },
+        "sent": {
+          "title": "谢谢。我们会通过邮件回复。",
+          "description": "我们会在一个工作日内回复到 {email}。在此期间，您可以继续使用 Playground。"
+        },
+        "back": "返回",
+        "call": {
+          "loadFailed": "预约页面未能加载。",
+          "openPage": "打开预约页面"
+        },
+        "handoff": {
+          "talkToSales": "请联系销售。",
+          "askAdmin": "请联系您的管理员。",
+          "withTail": "{sentence}{tail}"
+        },
+        "booked": {
+          "title": "您的通话已预约",
+          "description": "日历邀请正在发送到 {email}。"
+        },
+        "done": "返回 Onyx"
+      },
+      "readOnly": {
+        "card": {
+          "title": "只读",
+          "tomorrow": "明天删除",
+          "today": "今天删除",
+          "daysLeft": "{count, plural, other {距离工作区删除还有 # 天}}",
+          "deletedOn": "工作区将于 {date} 删除"
+        },
+        "explainer": {
+          "title": "只读",
+          "description": "试用已结束。仍可延长。",
+          "stillWorks": {
+            "title": "仍可使用",
+            "chats": "打开你的对话",
+            "agents": "查看你的代理和设置",
+            "copy": "复制你需要的内容"
+          },
+          "paused": {
+            "title": "已暂停",
+            "messages": "新消息和搜索",
+            "uploads": "上传和新来源",
+            "changes": "邀请和更改"
+          },
+          "continue": "继续只读"
+        }
       }
     },
     "placeholders": {

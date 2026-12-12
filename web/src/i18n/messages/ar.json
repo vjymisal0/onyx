@@ -9106,8 +9106,7 @@
         "toasts": {
           "inviteFailed": "فشلت دعوة المستخدمين",
           "invited": "{count, plural, one {تمت دعوة مستخدم واحد} other {تمت دعوة # مستخدمين}}",
-          "noValidEmails": "يرجى إضافة عنوان بريد صالح واحد على الأقل",
-          "talkToSales": "تحدّث إلى المبيعات"
+          "noValidEmails": "يرجى إضافة عنوان بريد صالح واحد على الأقل"
         }
       },
       "modals": {
@@ -11877,7 +11876,8 @@
           "placeholder": "كيف يمكنني مساعدتك اليوم؟",
           "queuedPlaceholder": "اضغط السهم لأعلى لتعديل الرسائل في قائمة الانتظار",
           "searchPlaceholder": "البحث في المصادر المتصلة",
-          "speakingPlaceholder": "{appName} يتحدث..."
+          "speakingPlaceholder": "{appName} يتحدث...",
+          "readOnlyPlaceholder": "للقراءة فقط"
         },
         "sendButton": {
           "processingFilesTooltip": "في انتظار انتهاء معالجة الملفات المرفقة",
@@ -11910,6 +11910,9 @@
         "questionAttachmentsHint": "لا يمكن أن تتضمن الإجابات عن أسئلة الوكيل ملفات. أزل الملفات للإجابة.",
         "noModels": {
           "askAdminTooltip": "الدردشة ليست جاهزة بعد. اطلب من المسؤول ربط نموذج ذكاء اصطناعي، وستكون جاهزًا للبدء."
+        },
+        "readOnly": {
+          "tooltip": "الـ playground للقراءة فقط: انتهت فترته التجريبية."
         }
       },
       "baseInputBar": {
@@ -12320,7 +12323,7 @@
       },
       "rateLimitBanner": {
         "playground": {
-          "text": "هذا حد خاص بالـ playground. نسخة Onyx الخاصة بك لا تحتوي عليه. <link>تحدث إلى المبيعات</link>."
+          "text": "هذا حد خاص بالـ playground. نسخة Onyx الخاصة بك لا تحتوي عليه."
         },
         "defaultError": {
           "text": "لقد بلغت حد الاستخدام الخاص بك."
@@ -14505,33 +14508,119 @@
     },
     "playground": {
       "caps": {
-        "connectorsTooltip": "تم الوصول إلى حد موصلات الـ playground. احذف واحدًا أو تحدث إلى المبيعات.",
+        "connectorsTooltip": "تم الوصول إلى حد موصلات الـ playground. احذف واحدًا كي تضيف آخر.",
         "title": "حدود الـ playground",
-        "connectors": "الموصلات: {used} من {limit} تم إعدادها. نسخة Onyx الخاصة بك لا تحتوي على هذا الحد. [تحدث إلى المبيعات]({salesUrl})",
-        "connectorsReached": "وصل فريقك إلى حد الـ playground البالغ {limit} موصلات. احذف واحدًا، أو [تحدث إلى المبيعات]({salesUrl}) لرفعه.",
+        "connectors": "الموصلات: {used} من {limit} تم إعدادها. نسخة Onyx الخاصة بك لا تحتوي على هذا الحد.",
+        "connectorsReached": "وصل فريقك إلى حد الـ playground البالغ {limit} موصلات. احذف واحدًا كي تضيف آخر.",
         "sitemapPages": "في الـ playground، يمكن أن تسرد خريطة الموقع لموصل الويب ما يصل إلى {limit} صفحة. نسخة Onyx الخاصة بك لا تحتوي على هذا الحد.",
         "connectorFileSize": "في الـ playground، يمكن أن يصل حجم كل ملف مرفوع إلى {limit} ميغابايت، ويُحسب كل ملف داخل ملف zip على حدة. نسخة Onyx الخاصة بك لا تحتوي على هذا الحد.",
         "mcpServers": "خوادم MCP: تمت إضافة {used} من {limit}.",
         "customApis": "واجهات API مخصصة (OpenAPI أو GraphQL): تمت إضافة {used} من {limit}.",
-        "integrationsFooter": "عندما تبلغ حدًا، احذف عنصرًا كي تضيف آخر. نسخة Onyx الخاصة بك لا تحتوي على هذه الحدود. [تحدث إلى المبيعات]({salesUrl})",
-        "mcpServersTooltip": "تم بلوغ حد خوادم MCP في الـ playground. احذف واحدًا أو تحدث إلى المبيعات.",
-        "customApisTooltip": "تم بلوغ حد واجهات API المخصصة في الـ playground. احذف واحدة أو تحدث إلى المبيعات."
+        "integrationsFooter": "عندما تبلغ حدًا، احذف عنصرًا كي تضيف آخر. نسخة Onyx الخاصة بك لا تحتوي على هذه الحدود.",
+        "mcpServersTooltip": "تم بلوغ حد خوادم MCP في الـ playground. احذف واحدًا كي تضيف آخر.",
+        "customApisTooltip": "تم بلوغ حد واجهات API المخصصة في الـ playground. احذف واحدة كي تضيف أخرى."
       },
       "restricted": {
         "enterprise": {
-          "description": "هذه ميزة Enterprise وهي غير متاحة في الـ Playground. نسخة Onyx الخاصة بك تتضمنها. [تحدث إلى المبيعات]({salesUrl})"
+          "description": "هذه ميزة Enterprise وهي غير متاحة في الـ Playground. نسخة Onyx الخاصة بك تتضمنها."
         },
         "ownBudgets": {
-          "description": "تضع Onyx حدود الـ playground. في نسخة Onyx الخاصة بك تضع هنا ميزانيات مساحة العمل والمجموعات والأشخاص. [تحدث إلى المبيعات]({salesUrl})"
+          "description": "تضع Onyx حدود الـ playground. في نسخة Onyx الخاصة بك تضع هنا ميزانيات مساحة العمل والمجموعات والأشخاص."
         },
         "ownKeys": {
-          "description": "قمنا بإعداد مفاتيح النماذج الخاصة بنا حتى تتمكن من تجربة الميزات. نسخة Onyx الخاصة بك تعمل بمفاتيحك. [تحدث إلى المبيعات]({salesUrl})"
+          "description": "قمنا بإعداد مفاتيح النماذج الخاصة بنا حتى تتمكن من تجربة الميزات. نسخة Onyx الخاصة بك تعمل بمفاتيحك."
         },
         "switchedOff": {
-          "description": "هذه الميزة متوقفة في الـ Playground. نسخة Onyx الخاصة بك تتضمنها. [تحدث إلى المبيعات]({salesUrl})"
+          "description": "هذه الميزة متوقفة في الـ Playground. نسخة Onyx الخاصة بك تتضمنها."
         },
         "title": "حد الـ Playground",
         "tooltip": "غير متاحة في الـ Playground. نسخة Onyx الخاصة بك تتضمنها."
+      },
+      "trial": {
+        "daysLeft": {
+          "title": "{count, plural, zero {لم يتبقَّ أي يوم} one {يتبقى يوم واحد} two {يتبقى يومان} few {يتبقى # أيام} many {يتبقى # يومًا} other {يتبقى # يوم}}",
+          "tooltip": "تنتهي الفترة التجريبية في {date}"
+        },
+        "lastDay": {
+          "title": "اليوم الأخير",
+          "tooltip": "تنتهي الفترة التجريبية اليوم"
+        },
+        "ended": {
+          "title": "انتهت الفترة التجريبية",
+          "tooltip": "انتهت الفترة التجريبية في {date}"
+        }
+      },
+      "sales": {
+        "button": {
+          "label": "تحدث إلى المبيعات"
+        },
+        "panel": {
+          "title": "تحدث إلى المبيعات",
+          "description": "اكتشف كيف سيعمل Onyx لشركتك بأكملها: مصادرك ونماذجك بلا حدود."
+        },
+        "choose": {
+          "call": {
+            "title": "احجز مكالمة لمدة 30 دقيقة",
+            "description": "اختر الوقت الذي يناسبك."
+          },
+          "email": {
+            "title": "اسأل عبر البريد الإلكتروني",
+            "description": "نرد خلال يوم عمل واحد."
+          }
+        },
+        "email": {
+          "emailLabel": "بريدك الإلكتروني",
+          "messageLabel": "ماذا تريد أن تعرف؟",
+          "messagePlaceholder": "مثلًا: كيف سيتصل Onyx بـ SharePoint وSlack لدينا",
+          "send": "إرسال",
+          "sending": "جارٍ الإرسال…",
+          "sendFailed": "تعذر إرسال رسالتك. حاول مرة أخرى."
+        },
+        "sent": {
+          "title": "شكرًا. سنرد عبر البريد الإلكتروني.",
+          "description": "انتظر ردًا على {email} خلال يوم عمل واحد. يمكنك مواصلة استخدام الـ Playground في الأثناء."
+        },
+        "back": "رجوع",
+        "call": {
+          "loadFailed": "لم يتم تحميل صفحة الحجز.",
+          "openPage": "افتح صفحة الحجز"
+        },
+        "handoff": {
+          "talkToSales": "تحدث إلى المبيعات.",
+          "askAdmin": "تواصل مع المسؤول لديك.",
+          "withTail": "{sentence} {tail}"
+        },
+        "booked": {
+          "title": "تم حجز مكالمتك",
+          "description": "دعوة تقويم في طريقها إلى {email}."
+        },
+        "done": "العودة إلى Onyx"
+      },
+      "readOnly": {
+        "card": {
+          "title": "للقراءة فقط",
+          "tomorrow": "يُحذف غدًا",
+          "today": "يُحذف اليوم",
+          "daysLeft": "{count, plural, zero {لا أيام} one {يوم واحد} two {يومان} few {# أيام} many {# يومًا} other {# يوم}} حتى حذف مساحة العمل",
+          "deletedOn": "تُحذف مساحة العمل في {date}"
+        },
+        "explainer": {
+          "title": "للقراءة فقط",
+          "description": "انتهت الفترة التجريبية. ما زال بالإمكان تمديدها.",
+          "stillWorks": {
+            "title": "ما زال يعمل",
+            "chats": "فتح محادثاتك",
+            "agents": "عرض الوكلاء والإعدادات",
+            "copy": "نسخ ما تحتاجه"
+          },
+          "paused": {
+            "title": "متوقف",
+            "messages": "الرسائل الجديدة والبحث",
+            "uploads": "الرفع والمصادر الجديدة",
+            "changes": "الدعوات والتغييرات"
+          },
+          "continue": "المتابعة للقراءة فقط"
+        }
       }
     },
     "placeholders": {

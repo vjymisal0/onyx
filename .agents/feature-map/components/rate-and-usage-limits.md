@@ -33,7 +33,7 @@ limits are CE.
 - **A playground admin** sees the data caps, all but storage, before hitting
   them: the catalog,
   the connectors list and the add-connector form carry a "Playground limits"
-  notice with what is used of the 5 connectors and a "Talk to sales" link. At
+  notice with what is used of the 5 connectors and the way to sales. At
   the cap the notice turns to a warning and the create button is disabled; the
   server refuses a sixth either way, with a sentence that names the cap. The
   web connector's form shows the recursive crawl disabled, with the
@@ -54,9 +54,10 @@ limits are CE.
   in the trial, over all their chats and whichever way they send them. The 101st is refused: sent directly
   it is not saved; queued behind a running answer, it is saved and the
   refusal is its answer.
-  Anyone who hits a limit sees one sentence: what ran out, when it opens
-  again if it does, and "talk to sales". The chat banner adds that it is a
-  playground limit, that their own Onyx has none, and a "Talk to sales" link.
+  Anyone who hits a limit sees one sentence: what ran out, and when it opens
+  again if it does. The web adds the way to sales: Talk to sales for an
+  admin, "Contact your admin." for a member. The chat banner adds that it is
+  a playground limit and that their own Onyx has none.
   It shows no countdown and no count or amount: the only countdown on the
   playground is the trial's days left. A connector run stopped by the chunk
   cap shows the same sentence on its failed run.
@@ -87,7 +88,7 @@ which one you are touching before you change it.
 | Token and cost budgets | LLM tokens or cents in a period, on all models or one, set by an admin | GLOBAL, USER, USER_GROUP, USER_GROUP_MEMBER | `user_usage` daily rollup | `check_token_rate_limits`, `check_model_spend_limits` |
 | Tenant usage limits | Weekly LLM cost, indexed chunks, API calls, non-streaming calls, set by the Onyx control plane | Tenant, trial or paid | `tenant_usage_counter`, one row per usage type per period | `check_usage_and_raise`, `check_llm_cost_limit_for_provider` |
 | API key and PAT call cap | One tenant usage limit, counted per request | Tenant | `tenant_usage_counter` row for `api_calls` | `check_api_key_usage` |
-| HTTP rate limits | Requests to the auth and OAuth provider routers, and to chat feedback | IP and User-Agent, or user | Redis (`fastapi_limiter`) | `get_auth_rate_limiters`, `get_feedback_rate_limiters` |
+| HTTP rate limits | Requests to the auth and OAuth provider routers, to chat feedback, and to the playground's Talk to sales leads | IP and User-Agent, or user | Redis (`fastapi_limiter`) | `get_auth_rate_limiters`, `get_user_scoped_rate_limiters` (feedback, Talk to sales) |
 | Signup and invite limits | Scripted abuse on cloud | IP, admin, tenant | Cache backend, plus `tenant_invite_counter` | `enforce_signup_rate_limit`, `enforce_invite_rate_limit` |
 | Sandbox fair-use limits | Starts of chat sandboxes on cloud, by the sandboxes already running ([[craft-sandboxes]]) | Tenant by billing tier; all non-paying tenants when the share is on | Cache backend sets | `sandbox_start_admission` |
 
@@ -554,7 +555,7 @@ rejected signup attempt still counts.
   token budgets, and the gateway also checks the managed-key cost cap.
 - **The refusal sentence is written on the server, and names no date.** Five
   surfaces show the same text, so one function writes it; the web adds only the
-  playground line and the sales link. The sentence says when the limit opens
+  playground line and the way to sales, which depends on who reads it. The sentence says when the limit opens
   again in words ("when the next trial week starts"), so nobody reads a UTC
   date. `reset_at` and `Retry-After` are still sent for API clients, and the
   cloud token-budget banner keeps its countdown; a playground refusal shows

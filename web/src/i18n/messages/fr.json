@@ -9106,8 +9106,7 @@
         "toasts": {
           "inviteFailed": "Échec de l'invitation des utilisateurs",
           "invited": "{count, plural, one {# utilisateur invité} other {# utilisateurs invités}}",
-          "noValidEmails": "Ajoutez au moins une adresse e-mail valide",
-          "talkToSales": "Contacter les ventes"
+          "noValidEmails": "Ajoutez au moins une adresse e-mail valide"
         }
       },
       "modals": {
@@ -11877,7 +11876,8 @@
           "placeholder": "Comment puis-je vous aider aujourd'hui ?",
           "queuedPlaceholder": "Appuyez sur la flèche haut pour modifier les messages en attente",
           "searchPlaceholder": "Rechercher dans les sources connectées",
-          "speakingPlaceholder": "{appName} parle..."
+          "speakingPlaceholder": "{appName} parle...",
+          "readOnlyPlaceholder": "Lecture seule"
         },
         "sendButton": {
           "processingFilesTooltip": "En attente de la fin du traitement des fichiers joints",
@@ -11910,6 +11910,9 @@
         "questionAttachmentsHint": "Les réponses aux questions de l'agent ne peuvent pas inclure de fichiers. Retirez les fichiers pour répondre.",
         "noModels": {
           "askAdminTooltip": "Le chat n'est pas encore prêt. Demandez à votre administrateur de connecter un modèle d'IA, et vous pourrez commencer."
+        },
+        "readOnly": {
+          "tooltip": "Le playground est en lecture seule : son essai est terminé."
         }
       },
       "baseInputBar": {
@@ -12320,7 +12323,7 @@
       },
       "rateLimitBanner": {
         "playground": {
-          "text": "Il s'agit d'une limite du playground. Votre propre Onyx n'en a pas. <link>Parler aux ventes</link>."
+          "text": "Il s'agit d'une limite du playground. Votre propre Onyx n'en a pas."
         },
         "defaultError": {
           "text": "Vous avez atteint votre limite d'utilisation."
@@ -14505,33 +14508,119 @@
     },
     "playground": {
       "caps": {
-        "connectorsTooltip": "La limite de connecteurs du playground est atteinte. Supprimez-en un ou parlez aux ventes.",
+        "connectorsTooltip": "La limite de connecteurs du playground est atteinte. Supprimez-en un pour en ajouter un autre.",
         "title": "Limites du playground",
-        "connectors": "Connecteurs : {used} sur {limit} configurés. Votre propre Onyx n'a pas cette limite. [Parler aux ventes]({salesUrl})",
-        "connectorsReached": "Votre équipe a atteint la limite du playground de {limit} connecteurs. Supprimez-en un ou [parlez aux ventes]({salesUrl}) pour l'augmenter.",
+        "connectors": "Connecteurs : {used} sur {limit} configurés. Votre propre Onyx n'a pas cette limite.",
+        "connectorsReached": "Votre équipe a atteint la limite du playground de {limit} connecteurs. Supprimez-en un pour en ajouter un autre.",
         "sitemapPages": "Dans le playground, le sitemap d'un connecteur web peut lister jusqu'à {limit} pages. Votre propre Onyx n'a pas cette limite.",
         "connectorFileSize": "Dans le playground, chaque fichier envoyé peut faire jusqu'à {limit} Mo, et chaque fichier d'un zip compte séparément. Votre propre Onyx n'a pas cette limite.",
         "mcpServers": "Serveurs MCP : {used} sur {limit} ajoutés.",
         "customApis": "API personnalisées (OpenAPI ou GraphQL) : {used} sur {limit} ajoutées.",
-        "integrationsFooter": "Lorsque vous atteignez une limite, supprimez-en une pour en ajouter une autre. Votre propre Onyx n'a pas ces limites. [Parler aux ventes]({salesUrl})",
-        "mcpServersTooltip": "La limite de serveurs MCP du playground est atteinte. Supprimez-en un ou parlez aux ventes.",
-        "customApisTooltip": "La limite d'API personnalisées du playground est atteinte. Supprimez-en une ou parlez aux ventes."
+        "integrationsFooter": "Lorsque vous atteignez une limite, supprimez-en une pour en ajouter une autre. Votre propre Onyx n'a pas ces limites.",
+        "mcpServersTooltip": "La limite de serveurs MCP du playground est atteinte. Supprimez-en un pour en ajouter un autre.",
+        "customApisTooltip": "La limite d'API personnalisées du playground est atteinte. Supprimez-en une pour en ajouter une autre."
       },
       "restricted": {
         "enterprise": {
-          "description": "Il s'agit d'une fonctionnalité Enterprise. Elle n'est pas disponible dans le playground. Votre propre Onyx l'inclut. [Parler aux ventes]({salesUrl})"
+          "description": "Il s'agit d'une fonctionnalité Enterprise. Elle n'est pas disponible dans le playground. Votre propre Onyx l'inclut."
         },
         "ownBudgets": {
-          "description": "Onyx fixe les limites du playground. Dans votre propre Onyx, vous fixez ici des budgets pour l'espace de travail, les groupes et les personnes. [Parler aux ventes]({salesUrl})"
+          "description": "Onyx fixe les limites du playground. Dans votre propre Onyx, vous fixez ici des budgets pour l'espace de travail, les groupes et les personnes."
         },
         "ownKeys": {
-          "description": "Nous avons configuré nos propres clés de modèle pour que vous puissiez essayer les fonctionnalités. Votre propre Onyx fonctionne avec vos clés. [Parler aux ventes]({salesUrl})"
+          "description": "Nous avons configuré nos propres clés de modèle pour que vous puissiez essayer les fonctionnalités. Votre propre Onyx fonctionne avec vos clés."
         },
         "switchedOff": {
-          "description": "Cette fonctionnalité est désactivée dans le playground. Votre propre Onyx l'inclut. [Parler aux ventes]({salesUrl})"
+          "description": "Cette fonctionnalité est désactivée dans le playground. Votre propre Onyx l'inclut."
         },
         "title": "Limite du playground",
         "tooltip": "Non disponible dans le playground. Votre propre Onyx l'inclut."
+      },
+      "trial": {
+        "daysLeft": {
+          "title": "{count, plural, one {# jour restant} other {# jours restants}}",
+          "tooltip": "L'essai se termine le {date}"
+        },
+        "lastDay": {
+          "title": "Dernier jour",
+          "tooltip": "L'essai se termine aujourd'hui"
+        },
+        "ended": {
+          "title": "Essai terminé",
+          "tooltip": "L'essai s'est terminé le {date}"
+        }
+      },
+      "sales": {
+        "button": {
+          "label": "Contacter les ventes"
+        },
+        "panel": {
+          "title": "Contacter les ventes",
+          "description": "Découvrez comment Onyx fonctionnerait pour toute votre entreprise : vos sources, vos modèles, sans limites."
+        },
+        "choose": {
+          "call": {
+            "title": "Réserver un appel de 30 minutes",
+            "description": "Choisissez l'horaire qui vous convient."
+          },
+          "email": {
+            "title": "Demander par e-mail",
+            "description": "Nous répondons sous un jour ouvré."
+          }
+        },
+        "email": {
+          "emailLabel": "Votre e-mail",
+          "messageLabel": "Que voulez-vous savoir ?",
+          "messagePlaceholder": "Par exemple : comment Onyx se connecterait à notre SharePoint et à Slack",
+          "send": "Envoyer",
+          "sending": "Envoi…",
+          "sendFailed": "Votre message n'a pas pu être envoyé. Réessayez."
+        },
+        "sent": {
+          "title": "Merci. Nous vous répondrons par e-mail.",
+          "description": "Vous recevrez une réponse à {email} sous un jour ouvré. Vous pouvez continuer à utiliser le playground en attendant."
+        },
+        "back": "Retour",
+        "call": {
+          "loadFailed": "La page de réservation ne s'est pas chargée.",
+          "openPage": "Ouvrir la page de réservation"
+        },
+        "handoff": {
+          "talkToSales": "Contactez les ventes.",
+          "askAdmin": "Contactez votre administrateur.",
+          "withTail": "{sentence} {tail}"
+        },
+        "booked": {
+          "title": "Votre appel est réservé",
+          "description": "Une invitation d'agenda est en route vers {email}."
+        },
+        "done": "Retour à Onyx"
+      },
+      "readOnly": {
+        "card": {
+          "title": "Lecture seule",
+          "tomorrow": "Supprimé demain",
+          "today": "Supprimé aujourd'hui",
+          "daysLeft": "{count, plural, one {# jour} other {# jours}} avant la suppression de votre espace de travail",
+          "deletedOn": "Votre espace de travail sera supprimé le {date}"
+        },
+        "explainer": {
+          "title": "Lecture seule",
+          "description": "L'essai est terminé. Il peut encore être prolongé.",
+          "stillWorks": {
+            "title": "Fonctionne toujours",
+            "chats": "Ouvrir vos chats",
+            "agents": "Voir vos agents et paramètres",
+            "copy": "Copier ce dont vous avez besoin"
+          },
+          "paused": {
+            "title": "En pause",
+            "messages": "Nouveaux messages et recherche",
+            "uploads": "Imports et nouvelles sources",
+            "changes": "Invitations et modifications"
+          },
+          "continue": "Continuer en lecture seule"
+        }
       }
     },
     "placeholders": {
